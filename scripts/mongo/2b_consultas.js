@@ -153,6 +153,23 @@ printjson(db.resenas.aggregate([
       total_resenas: 1
   } }
 ]).toArray());
+
+print("---- RFA1 (c) listado de resenas ----");
+printjson(db.resenas.aggregate([
+  { $match: {
+      documento_conductor: conductorElegido,
+      fecha_creacion: { $gte: desde, $lt: hasta }
+  } },
+  { $project: {
+      _id: 0,
+      id_viaje: 1,
+      calificacion: 1,
+      estado: 1,
+      tiene_respuesta: { $eq: [{ $type: "$respuesta" }, "object"] },
+      fecha_creacion: 1
+  } },
+  { $sort: { fecha_creacion: -1 } }
+]).toArray());
 print("---- RFA2 (a) reseñas escritas ----");
 printjson(db.resenas.aggregate([
   { $match: {

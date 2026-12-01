@@ -93,7 +93,7 @@ def editar_resena(id_viaje: int, documento_pasajero: str, cambios: ResenaEditada
     exigir_modificado(resultado)
     return {"mensaje": "Reseña editada"}
 #rf 3
-@app.delete("/resenas/{id_viaje}/{documento_pasajero}/eliminar")
+@app.put("/resenas/{id_viaje}/{documento_pasajero}/eliminar")
 def eliminar_resena(id_viaje: int, documento_pasajero: str):
     filtro = {"id_viaje": id_viaje, "documento_pasajero": documento_pasajero, "estado": {"$ne": "eliminada"}}
     nuevo = {"$set": {"estado": "eliminada", "fecha_eliminacion": ahora()}}

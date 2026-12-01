@@ -58,7 +58,7 @@ CREATE OR REPLACE PACKAGE BODY wa_api AS
   BEGIN
     SELECT documento_id INTO v_doc
     FROM estudiantes
-    WHERE correo_institucional = V('APP_USER') OR documento_id = V('APP_USER');
+    WHERE LOWER(correo_institucional) = LOWER(V('APP_USER')) OR documento_id = V('APP_USER');
     RETURN v_doc;
   EXCEPTION
     WHEN NO_DATA_FOUND THEN RETURN NULL;
